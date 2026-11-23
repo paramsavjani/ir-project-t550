@@ -1,0 +1,11 @@
+.venv/
+datasets/
+cache/
+__pycache__/
+*.pyc
+
+results/*_run.json
+
+report/*.aux
+report/*.log
+report/*.out
