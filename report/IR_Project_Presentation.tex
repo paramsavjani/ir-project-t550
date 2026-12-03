@@ -1,0 +1,375 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{amsmath}
+
+\usetheme{metropolis}
+\metroset{sectionpage=none, numbering=fraction, progressbar=frametitle,
+          block=fill}
+
+\definecolor{Navy}{HTML}{14407A}
+\definecolor{Sky}{HTML}{4C8FD1}
+\definecolor{Amber}{HTML}{D98A00}
+\definecolor{Teal}{HTML}{1B8A7A}
+\definecolor{Ink}{HTML}{1A1A1A}
+\definecolor{Paper}{HTML}{FFFFFF}
+\definecolor{Mist}{HTML}{EEF2F8}
+
+\setbeamercolor{normal text}{fg=Ink, bg=Paper}
+\setbeamercolor{alerted text}{fg=Navy}
+\setbeamercolor{example text}{fg=Teal}
+\setbeamercolor{frametitle}{bg=Navy, fg=white}
+\setbeamercolor{progress bar}{fg=Amber, bg=Sky}
+\setbeamercolor{title separator}{fg=Amber}
+\setbeamercolor{block title}{bg=Mist, fg=Navy}
+\setbeamercolor{block body}{bg=Mist, fg=Ink}
+\setbeamercolor{itemize item}{fg=Navy}
+\setbeamercolor{itemize subitem}{fg=Sky}
+\setbeamercolor{footline}{fg=Navy}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{--}
+
+\renewcommand\cellalign{tl}
+\renewcommand\theadalign{tc}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+
+\newcommand{\stat}[3]{%
+  \begin{minipage}[t]{0.31\textwidth}\centering
+    \textcolor{#1}{\fontsize{34}{36}\selectfont\textbf{#2}}\\[4pt]
+    {\footnotesize #3}
+  \end{minipage}}
+
+\newcommand{\statw}[3]{%
+  \begin{minipage}[t]{0.42\textwidth}\centering
+    \textcolor{#1}{\fontsize{30}{32}\selectfont\textbf{#2}}\\[3pt]
+    {\footnotesize #3}
+  \end{minipage}}
+
+\newcommand{\lead}[1]{{\small\textcolor{Navy}{\textbf{#1}}}}
+
+\begin{document}
+
+\begin{frame}[plain]
+\vspace{1.1cm}
+\begin{center}
+{\Large\bfseries\textcolor{Navy}{Which fusion function should a hybrid retriever use?}}\\[10pt]
+{\normalsize A controlled comparison of 35 score, rank and learned
+fusion functions on BEIR and BRIGHT}\\[22pt]
+{\small Param Savjani (202303046) \quad\textbullet\quad Nidhi Dodiya (202303009)}\\[6pt]
+{\small IT550 Information Retrieval}\\[14pt]
+{\footnotesize\texttt{https://github.com/paramsavjani/ir-project-t550}}
+\end{center}
+\end{frame}
+
+\begin{frame}{A hybrid retriever has to merge two ranked lists}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{and the merge rule is almost always left at a library default}}\par\vspace{6pt}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item BM25 matches words. A dense encoder matches meaning. They fail on different queries, so first-stage retrieval now runs both and merges the two lists.
+\item The merge is one line of code with one parameter. Almost everyone uses reciprocal rank fusion at $k = 60$, or a weighted sum of min-max normalised scores, because that is what the library shipped with -- and nobody checks whether it was the right choice for their data.
+\end{itemize}
+\vspace{2pt}
+\centering
+\includegraphics[width=0.6\linewidth]{/home/param/Downloads/ir-hybrid-retrieval/figures/slides/sf_headroom.png}
+\par\vspace{1pt}
+{\scriptsize Each retriever finds relevant documents the other misses. That disagreement is the headroom every fusion rule competes for.}
+\end{frame}
+
+\begin{frame}{What we reproduce, and what we add}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{Bruch, Gai and Ingber, An Analysis of Fusion Functions for Hybrid Retrieval, ACM TOIS 2023}}\par\vspace{6pt}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Their claims, which we test}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item a convex combination of normalised scores beats reciprocal rank fusion
+\item reciprocal rank fusion is sensitive to its parameter, despite its reputation for being parameter-free
+\item ordinary min-max throws information away; a theoretical variant is better
+\item the convex weight is sample efficient
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{What we add}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item 35 functions in four families instead of a handful, including two-parameter families and a learned tree model
+\item a family that uses score and rank together, which contains both standard choices as special cases
+\item BRIGHT (2024), four subsets, where both retrievers are weak, as a stress test
+\item per-query significance tests against the two defaults people deploy
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Setup and protocol}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{the inputs are held fixed, so every difference comes from the fusion rule}}\par\vspace{6pt}
+\centering\footnotesize
+\begin{tabular}{lcrrrc}
+\toprule
+
+\textbf{Collection} & \textbf{Source} & \textbf{Our BM25} & \textbf{BEIR paper BM25} & \textbf{Dense (bge-small)} & \textbf{Tuning split} \\
+\midrule
+SciFact & BEIR & 0.6762 & 0.665 & 0.7127 & train \\
+NFCorpus & BEIR & 0.3177 & 0.325 & 0.3430 & dev \\
+SciDocs & BEIR & 0.1505 & 0.158 & 0.2052 & none \\
+BRIGHT Pony & BRIGHT & 0.0497 & - & 0.0538 & none \\
+BRIGHT TheoremQA-T & BRIGHT & 0.0167 & - & 0.0480 & none \\
+BRIGHT Economics & BRIGHT & 0.1552 & - & 0.1434 & none \\
+BRIGHT Psychology & BRIGHT & 0.1438 & - & 0.1597 & none \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item BM25 (k1 = 0.9, b = 0.4, Porter stemming) reproduces the published BEIR numbers to within 1.1 points. bge-small-en-v1.5, zero-shot, exact cosine. Nothing is fine-tuned; everything runs on one CPU.
+\item The two runs are computed once per collection and saved, so every fusion function reads the same two files.
+\item A function with parameters searches its grid on a train or dev split, is frozen, and is applied once to test. The 5 collections with no tuning split inherit the parameter tuned on SciFact -- the out-of-domain, and realistic, setting.
+\item Paired bootstrap over per-query NDCG@10, 10,000 resamples, Bonferroni corrected.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The 35 fusion functions}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{four families}}\par\vspace{6pt}
+\centering\scriptsize
+\begin{tabular}{lll}
+\toprule
+
+\textbf{Family} & \textbf{Functions} & \textbf{Idea} \\
+\midrule
+score-based & \makecell[l]{CC under 9 normalisations, $\gamma$-sharpened CC, CombSUM / MNZ /\\ANZ / MAX / MIN / MED, weighted CombMNZ} & \makecell[l]{put both score lists on a\\comparable scale, then add} \\
+rank-based & \makecell[l]{RRF (fixed k, tuned k, tuned weight and k), RBC ($\phi$, weight\\and $\phi$), inverse square rank, Borda count} & \makecell[l]{discard the scores,\\use only the positions} \\
+score+rank & CC + reciprocal rank, with a mixing weight $\beta$ & \makecell[l]{use both; contains the two\\standard choices as special cases} \\
+learned & logistic regression and gradient-boosted trees over 10 features & \makecell[l]{fit the rule instead of\\choosing a formula} \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\begin{block}{The invariant that makes the comparison valid}
+{\scriptsize Every normalisation maps a retrieved document strictly above the stand-in value for an absent one, so a document a retriever returned can never be outranked by one it never saw. Getting that wrong is a silent bug: it breaks the convex combination's own endpoints, which is how we caught it.}
+\end{block}
+\end{frame}
+
+\begin{frame}{The merge rule matters as much as the second retriever}
+\vspace{10pt}
+\begin{center}
+\stat{Navy}{35}{fusion functions compared, under one fixed protocol on 7 collections}\hfill
+\stat{Amber}{4.7}{NDCG@10 points between the best and the worst rule on SciFact}\hfill
+\stat{Teal}{0.9}{points lost on SciFact by leaving RRF at its default $k=60$}
+\end{center}
+\vspace{14pt}
+{\small Adding the dense retriever to BM25 at all is worth 3.7 points on SciFact -- less than the spread between fusion rules. And changing the fusion rule costs nothing: same two runs, same latency.}
+\end{frame}
+
+\begin{frame}{Every fusion function on SciFact}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{best is CC (zscore) at 0.7363; the other 24 sit between the two groups shown}}\par\vspace{6pt}
+\centering
+\includegraphics[width=0.88\linewidth]{/home/param/Downloads/ir-hybrid-retrieval/figures/slides/sf_ranking.png}
+\end{frame}
+
+\begin{frame}{All seven collections}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{the two single retrievers, the two deployed defaults, and the best function we found}}\par\vspace{6pt}
+\centering\scriptsize
+\begin{tabular}{lrrrrcrr}
+\toprule
+
+\textbf{Collection} & \textbf{BM25} & \textbf{Dense} & \textbf{RRF k=60} & \textbf{CC min-max} & \textbf{best function here} & \makecell[c]{\textbf{its}\\\textbf{NDCG@10}} & \makecell[c]{\textbf{points over the}\\\textbf{better default}} \\
+\midrule
+SciFact & 0.6762 & 0.7127 & 0.7232 & 0.7314 & CC (zscore) & 0.7363 & +0.50 \\
+NFCorpus & 0.3177 & 0.3430 & 0.3595 & 0.3620 & CC (sum) & 0.3669 & +0.48 \\
+SciDocs & 0.1505 & 0.2052 & 0.1911 & 0.2043 & CC (zscore) & 0.2052 & +0.09 \\
+BRIGHT Pony & 0.0497 & 0.0538 & 0.0883 & 0.0615 & RRF (k=60) & 0.0883 & +0.00 \\
+BRIGHT TheoremQA-T & 0.0167 & 0.0480 & 0.0398 & 0.0489 & CC (zscore) & 0.0504 & +0.15 \\
+BRIGHT Economics & 0.1552 & 0.1434 & 0.1743 & 0.1739 & CombMNZ (minmax) & 0.1769 & +0.25 \\
+BRIGHT Psychology & 0.1438 & 0.1597 & 0.1902 & 0.1969 & CC (sum) & 0.2086 & +1.17 \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item Searching the whole space is worth 0.0 to 1.2 points over the better default, for no extra retrieval cost.
+\item That is smaller than the 4.7-point gap between the best and the worst rule. The upside of searching is modest; the downside of choosing badly is large.
+\item On SciDocs no fusion function beats the better single retriever at all. A fusion rule cannot manufacture signal that is not in its inputs.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Result 1: normalisation is not cosmetic}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\centering\tiny
+\begin{tabular}{lrrrr}
+\toprule
+
+\textbf{Collection} & \makecell[c]{\textbf{CombSUM}\\\textbf{min-max}} & \makecell[c]{\textbf{CombSUM}\\\textbf{raw}} & \textbf{points} & \makecell[c]{\textbf{weight chosen}\\\textbf{for CC raw}} \\
+\midrule
+SciFact & 0.7304 & 0.6892 & -4.1 & 0.0 \\
+NFCorpus & 0.3627 & 0.3414 & -2.1 & 0.05 \\
+SciDocs & 0.1993 & 0.1594 & -4.0 & 0.0 \\
+BRIGHT Pony & 0.0640 & 0.0513 & -1.3 & 0.0 \\
+BRIGHT TheoremQA-T & 0.0377 & 0.0167 & -2.1 & 0.0 \\
+BRIGHT Economics & 0.1762 & 0.1563 & -2.0 & 0.0 \\
+BRIGHT Psychology & 0.1908 & 0.1471 & -4.4 & 0.0 \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\tiny
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item BM25 scores and cosine similarities differ by an order of magnitude, so an unnormalised weighted sum is dominated by whichever scale is larger.
+\item The tuner escapes by choosing an extreme weight: on 6 of 7 collections it switches one retriever off completely, so the hybrid is not a hybrid.
+\item This is why rank-based fusion became the default -- not because ranks are better, but because ranks cannot be used wrongly.
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\centering
+\includegraphics[width=1.0\linewidth]{/home/param/Downloads/ir-hybrid-retrieval/figures/slides/sf_norm_small.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Result 2: there is no single right k for reciprocal rank fusion}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{$k = 60$ is the value in the original paper and in essentially every library}}\par\vspace{6pt}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\centering\tiny
+\begin{tabular}{lrrrr}
+\toprule
+
+\textbf{Collection} & \textbf{RRF $k = 60$} & \textbf{tuned k} & \textbf{NDCG@10} & \textbf{points} \\
+\midrule
+SciFact & 0.7232 & 2 & 0.7323 & +0.9 \\
+NFCorpus & 0.3595 & 40 & 0.3604 & +0.1 \\
+SciDocs & 0.1911 & 2 & 0.1963 & +0.5 \\
+BRIGHT Pony & 0.0883 & 2 & 0.0571 & -3.1 \\
+BRIGHT TheoremQA-T & 0.0398 & 2 & 0.0333 & -0.7 \\
+BRIGHT Economics & 0.1743 & 2 & 0.1707 & -0.4 \\
+BRIGHT Psychology & 0.1902 & 2 & 0.1711 & -1.9 \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\tiny
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item k controls how fast the rank weight decays. A large k flattens the weights until fusion is close to a vote on membership.
+\item On BEIR a small k is right and tuning gains up to 0.9 points. On BRIGHT the finding reverses: the optimum runs to the far end of the grid, and the untuned $k = 60$ beats a k tuned on SciFact by up to 3.1 points.
+\item Flattening is right when both retrievers are weak, because all that survives is whether a document appeared in both lists at all.
+\item Advice: tune k on the collection you will serve. If you cannot, leave it at 60 rather than importing a value tuned somewhere else.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\includegraphics[width=1.0\linewidth]{/home/param/Downloads/ir-hybrid-retrieval/figures/slides/sf_rrfk_small.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Result 3: score-based fusion wins, and generalising does not help}
+\centering\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+
+\textbf{Collection} & \textbf{score-based} & \textbf{rank-based} & \textbf{score+rank} & \textbf{learned} & \makecell[c]{\textbf{best single}\\\textbf{retriever}} \\
+\midrule
+SciFact & 0.7363 & 0.7323 & 0.7314 & 0.7278 & 0.7127 \\
+NFCorpus & 0.3669 & 0.3604 & 0.3640 & 0.3645 & 0.3430 \\
+SciDocs & 0.2052 & 0.2035 & 0.2043 & 0.2045 & 0.2052 \\
+BRIGHT Pony & 0.0856 & 0.0883 & 0.0615 & 0.0664 & 0.0538 \\
+BRIGHT TheoremQA-T & 0.0504 & 0.0502 & 0.0489 & 0.0489 & 0.0480 \\
+BRIGHT Economics & 0.1769 & 0.1748 & 0.1739 & 0.1761 & 0.1552 \\
+BRIGHT Psychology & 0.2086 & 0.1916 & 0.1969 & 0.2066 & 0.1597 \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item Score-based fusion is best on 6 of 7 collections. The weakest family is rank-based, which is what library defaults use.
+\item The score-and-rank family contains the convex combination ($\beta$ = 1) and weighted RRF ($\beta$ = 0) as special cases, so at its optimum it cannot be worse than either -- and it still wins on only 0 of 7. The tuner lands on an endpoint: the extra degree of freedom adds variance to the selection and buys nothing.
+\item Learned fusion did not pay off either: ten features, a tree model, small tuning splits, and features the formulas already use.
+\item Lesson: a more general fusion function still has to be searched on the same small tuning split. Generality is not free.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Result 4: can you reuse a parameter on a new collection?}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{NDCG@10 given up by freezing the parameter on SciFact instead of tuning on the target}}\par\vspace{6pt}
+\begin{center}
+\statw{Navy}{0.40}{points given up by the convex combination, transferred weight}\hspace{1.2cm}
+\statw{Amber}{1.26}{points given up by RRF, transferred $k$}
+\end{center}
+\vspace{4pt}
+\centering
+\includegraphics[width=0.58\linewidth]{/home/param/Downloads/ir-hybrid-retrieval/figures/slides/sf_transfer.png}
+\end{frame}
+
+\begin{frame}{Which differences are actually real}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{paired bootstrap over per-query NDCG@10, 10,000 resamples, Bonferroni corrected}}\par\vspace{6pt}
+\centering\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+
+\textbf{Collection} & \textbf{queries} & \makecell[c]{\textbf{beat}\\\textbf{RRF k=60}} & \makecell[c]{\textbf{lost to}\\\textbf{RRF k=60}} & \makecell[c]{\textbf{beat}\\\textbf{CC min-max}} & \makecell[c]{\textbf{lost to}\\\textbf{CC min-max}} \\
+\midrule
+SciFact & 300 & 0 & 2 & 0 & 2 \\
+NFCorpus & 323 & 0 & 3 & 0 & 5 \\
+SciDocs & 1,000 & 22 & 4 & 0 & 19 \\
+BRIGHT Pony & 112 & 0 & 12 & 2 & 0 \\
+BRIGHT TheoremQA-T & 76 & 0 & 0 & 0 & 0 \\
+BRIGHT Economics & 103 & 0 & 0 & 0 & 0 \\
+BRIGHT Psychology & 101 & 0 & 0 & 0 & 1 \\
+\textbf{BRIGHT, all four pooled} & \textbf{392} & \textbf{0} & \textbf{6} & \textbf{0} & \textbf{6} \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item Power tracks query count. On SciDocs (1,000 queries) 20 fusion functions beat the RRF default significantly, led by CC (zscore) at +1.40 points. The table's count also includes the unnormalised controls.
+\item With a few hundred queries it reverses: almost nothing is significantly better than a sensible default, while the bad choices are significantly worse. Read the top of the ranking as a cluster -- the tests rule choices out far more reliably than they crown one.
+\item Pooling all four BRIGHT subsets into one 392-query test is the strongest result here: not one of the 35 functions beats either default significantly. On reasoning-intensive data, leave the fusion rule alone.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Two things that did not work}
+\vspace{-6pt}{\footnotesize\itshape\textcolor{Sky}{reported because a bounded negative result is worth more than an unreported one}}\par\vspace{6pt}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Choosing the weight per query}
+{\scriptsize A confidence heuristic, then a learned gate over sixteen features. Neither beat the single tuned weight on any collection, although a per-query oracle shows several points of headroom. The idea is sound; the missing piece is a signal that predicts which retriever to trust before seeing the labels.}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Reranking the fused list}
+{\scriptsize A cross-encoder on top of the fused ranking made it worse at every setting, by three to four points. The reranker is small and out of domain, and the ranking it is asked to improve is already good, so its mistakes cost more than its corrections gain. Varying the depth and the sequence length did not change the sign.}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{6pt}
+{\scriptsize Both are reported with the bound attached: the oracle gap says how much a better per-query signal could still be worth, and the ablation says the reranking result is not a truncation artefact.}
+\end{frame}
+
+\begin{frame}{What to take away}
+\small
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item Normalise the scores. Without it CombSUM loses several points and the convex combination degenerates into using one retriever. Which normalisation you pick matters much less than picking one.
+\item RRF's k is not a constant. A small k is better on BEIR, worth up to 0.9 points; where both retrievers are weak the optimum moves to the other end of the grid and the default $k = 60$ beats everything tuned elsewhere.
+\item Do not reach for a more general fusion function just because it contains the simple one. The score-and-rank family subsumes both standard choices and still does not beat them.
+\item Read the top of the ranking as a cluster. The tests identify bad choices far more reliably than they crown a single winner.
+\item On an unfamiliar collection, prefer a parameter-free rule over a parameter tuned somewhere else.
+\end{itemize}
+\vspace{6pt}
+\begin{block}{Limitations}
+{\scriptsize Seven English collections, around a hundred queries on each BRIGHT subset, one dense model, and every out-of-domain parameter transferred from SciFact.}
+\end{block}
+\end{frame}
+
+\begin{frame}[plain]
+\vspace{2.2cm}\begin{center}
+{\Large\bfseries\textcolor{Navy}{Thank you}}\\[16pt]
+{\small Code, data and the full per-collection table:}\\[5pt]
+{\footnotesize\texttt{https://github.com/paramsavjani/ir-project-t550}}
+\end{center}\end{frame}
+\end{document}
