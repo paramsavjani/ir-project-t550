@@ -1,0 +1,11 @@
+{
+  "dataset": "scifact",
+  "method": "dense_bge",
+  "model": "BAAI/bge-small-en-v1.5",
+  "metrics": {
+    "NDCG@10": 0.7127069247605036,
+    "MAP@100": 0.6736060485207017,
+    "Recall@100": 0.9416666666666667,
+    "MRR": 0.6865531868611328
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "dataset": "nfcorpus",
+  "complementarity_top10": {
+    "relevant_found_by_bm25_only": 0.7585139318885449,
+    "relevant_found_by_dense_only": 1.0495356037151702,
+    "relevant_found_by_both": 1.5263157894736843,
+    "relevant_found_by_neither": 34.85139318885449,
+    "mean_top10_list_overlap": 0.2959752321981424
+  },
+  "pool_recall_100": {
+    "bm25": 0.24570936417286993,
+    "dense": 0.31112609100000277,
+    "hybrid": 0.3125459491002616,
+    "union_ceiling": 0.35185922138437165
+  },
+  "cost": {
+    "n_docs": 3633,
+    "bm25_index_seconds": 0.63,
+    "bm25_query_ms": 0.08,
+    "dense_corpus_encode_docs_per_sec": 5.5,
+    "dense_corpus_encode_estimated_min": 11.0,
+    "dense_query_encode_ms": 8.2,
+    "embedding_index_mb": 5.7,
+    "bm25_index_mb_estimate": 2.3
+  },
+  "biggest_gains": [
+    {
+      "qid": "PLAIN-1679",
+      "query": "myelopathy",
+      "ndcg_bm25": 0.0,
+      "ndcg_hybrid": 1.0,
+      "n_relevant": 1,
+      "top1_bm25": "",
+      "top1_hybrid": "Irreversible subacute sclerotic combined degeneration of the spinal cord in a vegan subject. OBJECTIVE: We describe a case of irreversible subacute sclerotic co"
+    },
+    {
+      "qid": "PLAIN-307",
+      "query": "Vitamin D: Shedding some light on the new recommendations",
+      "ndcg_bm25": 0.0,
+      "ndcg_hybrid": 0.967,
+      "n_relevant": 3,
+      "top1_bm25": "Safety considerations and potential interactions of vitamins: should vitamins be considered drugs? OBJECTIVE: To examine adverse effects, adverse events, and po",
+      "top1_hybrid": "Evaluation, treatment, and prevention of vitamin D deficiency: an Endocrine Society clinical practice guideline. OBJECTIVE: The objective was to provide guideli"
+    },
+    {
+      "qid": "PLAIN-3151",
+      "query": "Too Much Iodine Can Be as Bad as Too Little",
+      "ndcg_bm25": 0.0,
+      "ndcg_hybrid": 0.677,
+      "n_relevant": 18,
+      "top1_bm25": "Preventing and arresting coronary atherosclerosis. The good news about coronary atherosclerosis is that it takes an awful lot of plaque before symptoms of myoca",
+      "top1_hybrid": "Iodine-induced neonatal hypothyroidism secondary to maternal seaweed consumption: a common practice in some Asian cultures to promote breast milk s... Mild iodi"
+    },
+    {
+      "qid": "PLAIN-882",
+      "query": "Chernobyl",
+      "ndcg_bm25": 0.359,
+      "ndcg_hybrid": 0.87,
+      "n_relevant": 15,
+      "top1_bm25": "Dietary and clastogenic factors in children who immigrated to Israel from regions contaminated by the Chernobyl accident. The authors evaluated the possible ass",
+      "top1_hybrid": "Dietary and clastogenic factors in children who immigrated to Israel from regions contaminated by the Chernobyl accident. The authors evaluated the possible ass"
+    },
+    {
+      "qid": "PLAIN-3026",
+      "query": "Vitamin C-Enriched Bacon",
+      "ndcg_bm25": 0.0,
+      "ndcg_hybrid": 0.5,
+      "n_relevant": 1,
+      "top1_bm25": "Cured and broiled meat consumption in relation to childhood cancer: Denver, Colorado (United States) The association between cured and broiled meat consumption ",
+      "top1_hybrid": "Meat intake and bladder cancer risk in 2 prospective cohort studies. BACKGROUND: Nitrosamines, which are known bladder carcinogens, or their precursors are foun"
+    }
+  ],
+  "biggest_losses": [
+    {
+      "qid": "PLAIN-771",
+      "query": "bronchiolitis obliterans",
+      "ndcg_bm25": 1.0,
+      "ndcg_hybrid": 0.765,
+      "n_relevant": 3,
+      "top1_bm25": "Bronchiolitis obliterans organizing pneumonia (BOOP) after thoracic radiotherapy for breast carcinoma Common complications of thoracic radiotherapy include esop",
+      "top1_hybrid": "Bronchiolitis obliterans organizing pneumonia (BOOP) after thoracic radiotherapy for breast carcinoma Common complications of thoracic radiotherapy include esop"
+    },
+    {
+      "qid": "PLAIN-1847",
+      "query": "philippines",
+      "ndcg_bm25": 0.249,
+      "ndcg_hybrid": 0.0,
+      "n_relevant": 11,
+      "top1_bm25": "Richard Pearson Strong and the iatrogenic plague disaster in Bilibid Prison, Manila, 1906. In November 1906, Richard Pearson Strong, then head of the Philippine",
+      "top1_hybrid": "Richard Pearson Strong and the iatrogenic plague disaster in Bilibid Prison, Manila, 1906. In November 1906, Richard Pearson Strong, then head of the Philippine"
+    },
+    {
+      "qid": "PLAIN-946",
+      "query": "coma",
+      "ndcg_bm25": 0.315,
+      "ndcg_hybrid": 0.0,
+      "n_relevant": 31,
+      "top1_bm25": "Amnesic shellfish poison. Amnesic shellfish poisoning (ASP) is caused by consumption of shellfish that have accumulated domoic acid, a neurotoxin produced by so",
+      "top1_hybrid": "Traumatic brain injuries in illustrated literature: experience from a series of over 700 head injuries in the Asterix comic books. BACKGROUND: The goal of the p"
+    },
+    {
+      "qid": "PLAIN-1473",
+      "query": "kohlrabi",
+      "ndcg_bm25": 1.0,
+      "ndcg_hybrid": 0.631,
+      "n_relevant": 1,
+      "top1_bm25": "Glucoraphanin and 4-hydroxyglucobrassicin contents in seeds of 59 cultivars of broccoli, raab, kohlrabi, radish, cauliflower, brussels sprouts, kal... The impor",
+      "top1_hybrid": "A case of Kombucha tea toxicity. INTRODUCTION: Kombucha \"mushroom'' tea is touted to have medicinal properties. Here, we present a case of hyperthermia, lactic "
+    },
+    {
+      "qid": "PLAIN-1721",
+      "query": "NIH-AARP study",
+      "ndcg_bm25": 0.662,
+      "ndcg_hybrid": 0.281,
+      "n_relevant": 31,
+      "top1_bm25": "Diet, Lifestyle, and Acute Myeloid Leukemia in the NIH\u2013AARP Cohort The relation between diet, lifestyle, and acute myeloid leukemia was assessed in a US cohort ",
+      "top1_hybrid": "Relationship between funding sources and outcomes of obesity-related research. This study examined the relationship between funding sources and the outcomes of "
+    }
+  ]
+}

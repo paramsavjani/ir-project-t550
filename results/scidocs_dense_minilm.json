@@ -1,0 +1,11 @@
+{
+  "dataset": "scidocs",
+  "method": "dense_minilm",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "metrics": {
+    "NDCG@10": 0.21640967186910431,
+    "MAP@100": 0.155886229628919,
+    "Recall@100": 0.5101166666666667,
+    "MRR": 0.37071576116777444
+  }
+}

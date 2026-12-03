@@ -1,0 +1,11 @@
+{
+  "dataset": "bright_psychology",
+  "method": "dense_bge",
+  "model": "BAAI/bge-small-en-v1.5",
+  "metrics": {
+    "NDCG@10": 0.15970924114320398,
+    "MAP@100": 0.12805010029696087,
+    "Recall@100": 0.4486231384464563,
+    "MRR": 0.19275593693045312
+  }
+}

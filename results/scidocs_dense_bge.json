@@ -1,0 +1,11 @@
+{
+  "dataset": "scidocs",
+  "method": "dense_bge",
+  "model": "BAAI/bge-small-en-v1.5",
+  "metrics": {
+    "NDCG@10": 0.205177852794218,
+    "MAP@100": 0.14353334661390066,
+    "Recall@100": 0.45905,
+    "MRR": 0.35862910172000767
+  }
+}

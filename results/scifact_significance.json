@@ -1,0 +1,188 @@
+{
+  "dataset": "scifact",
+  "bootstrap_samples": 10000,
+  "n_comparisons": 12,
+  "bonferroni_threshold": 0.004166666666666667,
+  "comparisons": [
+    {
+      "comparison": "hybrid_bge vs bm25",
+      "n": 300,
+      "mean_diff": 0.055170724661456824,
+      "ci95": [
+        0.03107924376691797,
+        0.07946327840510867
+      ],
+      "p_bootstrap": 0.0001,
+      "p_ttest": 1.3771233911089275e-05,
+      "significant_bonferroni": true,
+      "wins": 73,
+      "losses": 29,
+      "ties": 198
+    },
+    {
+      "comparison": "hybrid_bge vs bm25 tuned",
+      "n": 300,
+      "mean_diff": 0.053060122837828766,
+      "ci95": [
+        0.030304020077207113,
+        0.07727313683855826
+      ],
+      "p_bootstrap": 0.0001,
+      "p_ttest": 1.4120974796720111e-05,
+      "significant_bonferroni": true,
+      "wins": 71,
+      "losses": 27,
+      "ties": 202
+    },
+    {
+      "comparison": "bm25 tuned vs bm25",
+      "n": 300,
+      "mean_diff": 0.0021106018236280496,
+      "ci95": [
+        -0.005369501785746338,
+        0.010230997007133634
+      ],
+      "p_bootstrap": 0.598,
+      "p_ttest": 0.5961772375446993,
+      "significant_bonferroni": false,
+      "wins": 18,
+      "losses": 14,
+      "ties": 268
+    },
+    {
+      "comparison": "hybrid_bge vs dense",
+      "n": 300,
+      "mean_diff": 0.01865211054191745,
+      "ci95": [
+        0.0004220688144261027,
+        0.03702594815807256
+      ],
+      "p_bootstrap": 0.0461,
+      "p_ttest": 0.047871813969405104,
+      "significant_bonferroni": false,
+      "wins": 52,
+      "losses": 35,
+      "ties": 213
+    },
+    {
+      "comparison": "hybrid_minilm vs bm25",
+      "n": 300,
+      "mean_diff": 0.04866735000026533,
+      "ci95": [
+        0.029977781809946445,
+        0.06808774967423172
+      ],
+      "p_bootstrap": 0.0001,
+      "p_ttest": 8.850831560343071e-07,
+      "significant_bonferroni": true,
+      "wins": 67,
+      "losses": 17,
+      "ties": 216
+    },
+    {
+      "comparison": "hybrid_minilm vs dense",
+      "n": 300,
+      "mean_diff": 0.079774008495652,
+      "ci95": [
+        0.051442885106793595,
+        0.10896942410609341
+      ],
+      "p_bootstrap": 0.0001,
+      "p_ttest": 8.440500054635571e-08,
+      "significant_bonferroni": true,
+      "wins": 79,
+      "losses": 38,
+      "ties": 183
+    },
+    {
+      "comparison": "rrf_bge vs bm25",
+      "n": 300,
+      "mean_diff": 0.04700486006026681,
+      "ci95": [
+        0.025737662017924216,
+        0.06857448455010806
+      ],
+      "p_bootstrap": 0.0001,
+      "p_ttest": 2.586954156883605e-05,
+      "significant_bonferroni": true,
+      "wins": 75,
+      "losses": 21,
+      "ties": 204
+    },
+    {
+      "comparison": "hybrid_bge vs rrf_bge",
+      "n": 300,
+      "mean_diff": 0.008165864601190013,
+      "ci95": [
+        -0.005962285408463314,
+        0.02282686618159397
+      ],
+      "p_bootstrap": 0.2612,
+      "p_ttest": 0.2676887906269312,
+      "significant_bonferroni": false,
+      "wins": 38,
+      "losses": 30,
+      "ties": 232
+    },
+    {
+      "comparison": "qaf_bge vs hybrid_bge",
+      "n": 300,
+      "mean_diff": 0.0004952140518331825,
+      "ci95": [
+        -0.0031511912683525383,
+        0.004209788219059109
+      ],
+      "p_bootstrap": 0.7722,
+      "p_ttest": 0.7879947023095211,
+      "significant_bonferroni": false,
+      "wins": 4,
+      "losses": 5,
+      "ties": 291
+    },
+    {
+      "comparison": "gate_bge vs hybrid_bge",
+      "n": 300,
+      "mean_diff": -0.00386309636444533,
+      "ci95": [
+        -0.019147765750374107,
+        0.010765771870410662
+      ],
+      "p_bootstrap": 0.6111,
+      "p_ttest": 0.614536749080272,
+      "significant_bonferroni": false,
+      "wins": 24,
+      "losses": 28,
+      "ties": 248
+    },
+    {
+      "comparison": "rerank_bm25 vs bm25",
+      "n": 300,
+      "mean_diff": 0.003939395094162851,
+      "ci95": [
+        -0.02297557853711129,
+        0.031087692489541352
+      ],
+      "p_bootstrap": 0.7849,
+      "p_ttest": 0.7784648128840179,
+      "significant_bonferroni": false,
+      "wins": 58,
+      "losses": 44,
+      "ties": 198
+    },
+    {
+      "comparison": "rerank_hybrid vs hybrid_bge",
+      "n": 300,
+      "mean_diff": -0.04315081363378352,
+      "ci95": [
+        -0.07033764114816085,
+        -0.017141909338033536
+      ],
+      "p_bootstrap": 0.0022,
+      "p_ttest": 0.0015583167679691192,
+      "significant_bonferroni": true,
+      "wins": 40,
+      "losses": 69,
+      "ties": 191
+    }
+  ]
+}

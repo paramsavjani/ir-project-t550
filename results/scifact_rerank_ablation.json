@@ -1,0 +1,56 @@
+{
+  "dataset": "scifact",
+  "cross_encoder": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "first_stage": "hybrid bge",
+  "first_stage_metrics": {
+    "NDCG@10": 0.7313590353024211,
+    "MAP@100": 0.69177943533428,
+    "Recall@100": 0.9666666666666667,
+    "MRR": 0.7012239176898525
+  },
+  "truncation": {
+    "sampled_docs": 1500,
+    "median_tokens": 308,
+    "p90_tokens": 487,
+    "share_over_256": 0.7093333333333334,
+    "share_over_512": 0.07733333333333334
+  },
+  "settings": {
+    "top20_len256": {
+      "topk": 20,
+      "max_length": 256,
+      "metrics": {
+        "NDCG@10": 0.6882082216686375,
+        "MAP@100": 0.6503828239935511,
+        "Recall@100": 0.9666666666666667,
+        "MRR": 0.6602139656965414
+      },
+      "delta_ndcg10": -0.04315081363378359,
+      "seconds": 1822.7
+    },
+    "top20_len512": {
+      "topk": 20,
+      "max_length": 512,
+      "metrics": {
+        "NDCG@10": 0.6992605586277202,
+        "MAP@100": 0.6563909381288711,
+        "Recall@100": 0.9666666666666667,
+        "MRR": 0.6682135216960975
+      },
+      "delta_ndcg10": -0.03209847667470089,
+      "seconds": 1775.4
+    },
+    "top50_len512": {
+      "topk": 50,
+      "max_length": 512,
+      "metrics": {
+        "NDCG@10": 0.6934676708731666,
+        "MAP@100": 0.6556601031484045,
+        "Recall@100": 0.9666666666666667,
+        "MRR": 0.6692048856321318
+      },
+      "delta_ndcg10": -0.03789136442925445,
+      "seconds": 2739.6
+    }
+  }
+}

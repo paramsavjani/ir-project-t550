@@ -1,0 +1,11 @@
+{
+  "dataset": "bright_theoremqa_theorems",
+  "method": "bm25",
+  "metrics": {
+    "NDCG@10": 0.016748184722898175,
+    "MAP@100": 0.01343374965995049,
+    "Recall@100": 0.09649122807017542,
+    "MRR": 0.02202099458314549
+  },
+  "paper_ndcg10": null
+}

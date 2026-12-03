@@ -1,0 +1,68 @@
+{
+  "dataset": "scidocs",
+  "bootstrap_samples": 10000,
+  "n_comparisons": 4,
+  "bonferroni_threshold": 0.0125,
+  "comparisons": [
+    {
+      "comparison": "hybrid_bge vs bm25",
+      "n": 1000,
+      "mean_diff": 0.05378549030636954,
+      "ci95": [
+        0.046399393965463186,
+        0.06120707376566292
+      ],
+      "p_bootstrap": 0.0001,
+      "p_ttest": 4.679336237897071e-41,
+      "significant_bonferroni": true,
+      "wins": 437,
+      "losses": 120,
+      "ties": 443
+    },
+    {
+      "comparison": "hybrid_bge vs dense",
+      "n": 1000,
+      "mean_diff": -0.0008695207479816425,
+      "ci95": [
+        -0.006318375190386699,
+        0.004708776258786446
+      ],
+      "p_bootstrap": 0.7543,
+      "p_ttest": 0.7593417215063134,
+      "significant_bonferroni": false,
+      "wins": 245,
+      "losses": 268,
+      "ties": 487
+    },
+    {
+      "comparison": "rrf_bge vs bm25",
+      "n": 1000,
+      "mean_diff": 0.04061644277351409,
+      "ci95": [
+        0.03460008858300088,
+        0.046756570443544435
+      ],
+      "p_bootstrap": 0.0001,
+      "p_ttest": 1.7047474228848245e-34,
+      "significant_bonferroni": true,
+      "wins": 416,
+      "losses": 118,
+      "ties": 466
+    },
+    {
+      "comparison": "hybrid_bge vs rrf_bge",
+      "n": 1000,
+      "mean_diff": 0.01316904753285545,
+      "ci95": [
+        0.009156051506802333,
+        0.017312986071920278
+      ],
+      "p_bootstrap": 0.0001,
+      "p_ttest": 4.880632786563449e-10,
+      "significant_bonferroni": true,
+      "wins": 251,
+      "losses": 179,
+      "ties": 570
+    }
+  ]
+}

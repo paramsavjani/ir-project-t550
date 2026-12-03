@@ -1,0 +1,11 @@
+{
+  "dataset": "bright_theoremqa_theorems",
+  "method": "dense_bge",
+  "model": "BAAI/bge-small-en-v1.5",
+  "metrics": {
+    "NDCG@10": 0.04804347808752394,
+    "MAP@100": 0.04045138711416798,
+    "Recall@100": 0.212406015037594,
+    "MRR": 0.05745572908485401
+  }
+}

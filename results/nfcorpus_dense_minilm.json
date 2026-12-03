@@ -1,0 +1,11 @@
+{
+  "dataset": "nfcorpus",
+  "method": "dense_minilm",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "metrics": {
+    "NDCG@10": 0.31594074924861876,
+    "MAP@100": 0.14243006720782916,
+    "Recall@100": 0.3114503860264584,
+    "MRR": 0.5096225900981954
+  }
+}

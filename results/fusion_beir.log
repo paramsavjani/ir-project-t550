@@ -1,0 +1,109 @@
+[tuning on scifact / train]
+  0%|          | 0/5183 [00:00<?, ?it/s]100%|██████████| 5183/5183 [00:00<00:00, 191053.98it/s]
+  0%|          | 0/5183 [00:00<?, ?it/s]100%|██████████| 5183/5183 [00:00<00:00, 179352.01it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11470.40it/s]
+    CC (minmax)            best param = 0.4     (0.7724)
+    CC (zscore)            best param = 0.35    (0.7712)
+    CC (sum)               best param = 0.05    (0.7716)
+    CC (max)               best param = 0.1     (0.7704)
+    CC (tmm)               best param = 0.1     (0.7704)
+    CC (rank)              best param = 0.1     (0.7594)
+    CC (raw, no norm)      best param = 0.0     (0.7469)
+    RRF (tuned k)          best param = 2       (0.7637)
+    RBC (tuned phi)        best param = 0.9     (0.7617)
+  0%|          | 0/5183 [00:00<?, ?it/s] 14%|█▎        | 709/5183 [00:00<00:01, 2790.01it/s]100%|██████████| 5183/5183 [00:00<00:00, 18472.40it/s]
+
+=== scifact (in-domain) ===
+  CC (zscore)                0.7363  param=  0.35 best-on-test=  0.35 (-0.0000) grid-within-1%= 33%
+  CC (max)                   0.7361  param=   0.1 best-on-test=   0.1 (-0.0000) grid-within-1%= 14%
+  CC (tmm)                   0.7361  param=   0.1 best-on-test=   0.1 (-0.0000) grid-within-1%= 14%
+  CC (sum)                   0.7347  param=  0.05 best-on-test=  0.05 (-0.0000) grid-within-1%= 10%
+  CombSUM (zscore)           0.7330
+  RRF (tuned k)              0.7323  param=     2 best-on-test=     2 (-0.0000) grid-within-1%= 36%
+  CombMNZ (minmax)           0.7321
+  Learned (logistic)         0.7317
+  CC (minmax)                0.7314  param=   0.4 best-on-test=  0.45 (-0.0015) grid-within-1%= 33%
+  CombSUM (minmax)           0.7304
+  CombMED (minmax)           0.7304
+  ISR                        0.7267
+  RBC (tuned phi)            0.7257  param=   0.9 best-on-test=   0.8 (-0.0028) grid-within-1%=100%
+  CC (rank)                  0.7245  param=   0.1 best-on-test=   0.4 (-0.0015) grid-within-1%= 62%
+  RRF (k=60)                 0.7232
+  RBC (phi=0.98)             0.7228
+  Borda                      0.7217
+  CombMIN (minmax)           0.7168
+  Dense only                 0.7127
+  CC (raw, no norm)          0.7127  param=   0.0 best-on-test=   0.0 (-0.0000) grid-within-1%= 10%
+  CombMAX (minmax)           0.7091
+  CombANZ (minmax)           0.7030
+  CombSUM (raw, no norm)     0.6892
+  BM25 only                  0.6762
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 59797.06it/s]
+
+[tuning on nfcorpus / dev]
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 57859.17it/s]
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 51787.16it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6378.37it/s]
+    CC (minmax)            best param = 0.4     (0.3413)
+    CC (zscore)            best param = 0.4     (0.3420)
+    CC (sum)               best param = 0.05    (0.3503)
+    CC (max)               best param = 0.1     (0.3482)
+    CC (tmm)               best param = 0.1     (0.3482)
+    CC (rank)              best param = 0.25    (0.3413)
+    CC (raw, no norm)      best param = 0.05    (0.3360)
+    RRF (tuned k)          best param = 40      (0.3417)
+    RBC (tuned phi)        best param = 0.98    (0.3406)
+
+=== nfcorpus (in-domain) ===
+  CC (sum)                   0.3669  param=  0.05 best-on-test=  0.05 (-0.0000) grid-within-1%= 10%
+  Learned (logistic)         0.3662
+  CombSUM (minmax)           0.3627
+  CombMED (minmax)           0.3627
+  CC (minmax)                0.3620  param=   0.4 best-on-test=  0.45 (-0.0034) grid-within-1%= 14%
+  CC (max)                   0.3617  param=   0.1 best-on-test=   0.1 (-0.0000) grid-within-1%= 19%
+  CC (tmm)                   0.3617  param=   0.1 best-on-test=   0.1 (-0.0000) grid-within-1%= 19%
+  CombMNZ (minmax)           0.3605
+  RRF (tuned k)              0.3604  param=    40 best-on-test=    10 (-0.0056) grid-within-1%= 27%
+  RBC (phi=0.98)             0.3603
+  RBC (tuned phi)            0.3603  param=  0.98 best-on-test=  0.95 (-0.0036) grid-within-1%= 50%
+  RRF (k=60)                 0.3595
+  CC (rank)                  0.3585  param=  0.25 best-on-test=   0.2 (-0.0006) grid-within-1%= 29%
+  CC (zscore)                0.3581  param=   0.4 best-on-test=  0.35 (-0.0025) grid-within-1%= 24%
+  CombSUM (zscore)           0.3577
+  Borda                      0.3570
+  CC (raw, no norm)          0.3563  param=  0.05 best-on-test=  0.05 (-0.0000) grid-within-1%=  5%
+  ISR                        0.3559
+  CombMAX (minmax)           0.3493
+  Dense only                 0.3430
+  CombMIN (minmax)           0.3429
+  CombSUM (raw, no norm)     0.3414
+  CombANZ (minmax)           0.3308
+  BM25 only                  0.3177
+  0%|          | 0/25657 [00:00<?, ?it/s]  5%|▌         | 1368/25657 [00:00<00:01, 13649.39it/s] 11%|█         | 2752/25657 [00:00<00:01, 13516.70it/s] 17%|█▋        | 4314/25657 [00:00<00:01, 14466.29it/s] 23%|██▎       | 6003/25657 [00:00<00:01, 15416.16it/s] 29%|██▉       | 7546/25657 [00:00<00:01, 15156.17it/s] 36%|███▌      | 9277/25657 [00:00<00:01, 15868.28it/s] 43%|████▎     | 11067/25657 [00:00<00:00, 16525.24it/s] 52%|█████▏    | 13244/25657 [00:00<00:00, 18182.98it/s] 59%|█████▊    | 15065/25657 [00:00<00:00, 17407.93it/s] 66%|██████▌   | 16814/25657 [00:01<00:00, 16464.90it/s] 72%|███████▏  | 18475/25657 [00:01<00:00, 13968.86it/s] 78%|███████▊  | 19939/25657 [00:01<00:00, 12390.48it/s] 85%|████████▌ | 21885/25657 [00:01<00:00, 14074.86it/s] 93%|█████████▎| 23757/25657 [00:01<00:00, 15271.17it/s] 99%|█████████▉| 25365/25657 [00:01<00:00, 15040.26it/s]100%|██████████| 25657/25657 [00:01<00:00, 15148.51it/s]
+
+=== scidocs (out-of-domain) ===
+  Dense only                 0.2052
+  CC (raw, no norm)          0.2052  param=   0.0 best-on-test=   0.0 (-0.0000) grid-within-1%=  5%
+  CC (zscore)                0.2052  param=  0.35 best-on-test=  0.15 (-0.0026) grid-within-1%= 29%
+  CC (minmax)                0.2043  param=   0.4 best-on-test=  0.15 (-0.0032) grid-within-1%= 29%
+  Learned (logistic)         0.2042
+  CC (sum)                   0.2034  param=  0.05 best-on-test=   0.0 (-0.0017) grid-within-1%= 10%
+  CC (rank)                  0.2034  param=   0.1 best-on-test=   0.0 (-0.0018) grid-within-1%= 14%
+  CC (max)                   0.2015  param=   0.1 best-on-test=  0.05 (-0.0050) grid-within-1%= 10%
+  CC (tmm)                   0.2015  param=   0.1 best-on-test=  0.05 (-0.0050) grid-within-1%= 10%
+  CombSUM (minmax)           0.1993
+  CombMED (minmax)           0.1993
+  CombSUM (zscore)           0.1987
+  RBC (tuned phi)            0.1968  param=   0.9 best-on-test=   0.9 (-0.0000) grid-within-1%= 25%
+  RRF (tuned k)              0.1963  param=     2 best-on-test=     5 (-0.0004) grid-within-1%= 36%
+  CombMNZ (minmax)           0.1956
+  ISR                        0.1933
+  RRF (k=60)                 0.1911
+  RBC (phi=0.98)             0.1910
+  Borda                      0.1900
+  CombMAX (minmax)           0.1883
+  CombMIN (minmax)           0.1854
+  CombANZ (minmax)           0.1832
+  CombSUM (raw, no norm)     0.1594
+  BM25 only                  0.1505

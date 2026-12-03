@@ -1,0 +1,11 @@
+{
+  "dataset": "scifact",
+  "method": "dense_minilm",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "metrics": {
+    "NDCG@10": 0.6450816521455776,
+    "MAP@100": 0.6030740834806814,
+    "Recall@100": 0.925,
+    "MRR": 0.6109678843408566
+  }
+}

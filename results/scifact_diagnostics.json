@@ -1,0 +1,120 @@
+{
+  "dataset": "scifact",
+  "complementarity_top10": {
+    "relevant_found_by_bm25_only": 0.043333333333333335,
+    "relevant_found_by_dense_only": 0.10666666666666667,
+    "relevant_found_by_both": 0.8366666666666667,
+    "relevant_found_by_neither": 0.14333333333333334,
+    "mean_top10_list_overlap": 0.3473333333333333
+  },
+  "pool_recall_100": {
+    "bm25": 0.9126666666666667,
+    "dense": 0.9416666666666667,
+    "hybrid": 0.9666666666666667,
+    "union_ceiling": 0.975
+  },
+  "cost": {
+    "n_docs": 5183,
+    "bm25_index_seconds": 0.59,
+    "bm25_query_ms": 0.07,
+    "dense_corpus_encode_docs_per_sec": 7.2,
+    "dense_corpus_encode_estimated_min": 12.0,
+    "dense_query_encode_ms": 12.0,
+    "embedding_index_mb": 8.1,
+    "bm25_index_mb_estimate": 3.1
+  },
+  "biggest_gains": [
+    {
+      "qid": "1279",
+      "query": "The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.",
+      "ndcg_bm25": 0.0,
+      "ndcg_hybrid": 1.0,
+      "n_relevant": 1,
+      "top1_bm25": "In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates. The programmed death-1 (PD-1) receptor ",
+      "top1_hybrid": "Is autoimmunity the Achilles' heel of cancer immunotherapy? The emergence of immuno-oncology as the first broadly successful strategy for metastatic cancer will"
+    },
+    {
+      "qid": "1088",
+      "query": "Silencing of Bcl2 is important for the maintenance and progression of tumors.",
+      "ndcg_bm25": 0.0,
+      "ndcg_hybrid": 1.0,
+      "n_relevant": 1,
+      "top1_bm25": "DNMT1 Inhibition Reprograms Pancreatic Cancer Stem Cells via Upregulation of the miR-17-92 Cluster. Pancreatic ductal adenocarcinoma (PDAC) and other carcinomas",
+      "top1_hybrid": "Antiapoptotic BCL-2 is required for maintenance of a model leukemia. Resistance to apoptosis, often achieved by the overexpression of antiapoptotic proteins, is"
+    },
+    {
+      "qid": "133",
+      "query": "Assembly of invadopodia is triggered by focal generation of phosphatidylinositol-3,4-biphosphate and the activation of the nonreceptor tyrosine kinase Src.",
+      "ndcg_bm25": 0.113,
+      "ndcg_hybrid": 0.83,
+      "n_relevant": 5,
+      "top1_bm25": "Inhibition of SRC expression and activity inhibits tumor progression and metastasis of human pancreatic adenocarcinoma cells in an orthotopic nude mouse model. ",
+      "top1_hybrid": "Sequential signals toward podosome formation in NIH-src cells Podosomes (also termed invadopodia in cancer cells) are actin-rich adhesion structures with matrix"
+    },
+    {
+      "qid": "514",
+      "query": "High dietary calcium intakes are unnecessary for prevention of secondary hyperparathyroidism in subjects with 25(OH)D levels above 75 nmol/liter.",
+      "ndcg_bm25": 0.333,
+      "ndcg_hybrid": 1.0,
+      "n_relevant": 1,
+      "top1_bm25": "Estimation of the dietary requirement for vitamin D in healthy adults. BACKGROUND Knowledge gaps have contributed to considerable variation among international ",
+      "top1_hybrid": "Relationship between serum parathyroid hormone levels, vitamin D sufficiency, and calcium intake. CONTEXT Adequate vitamin D status for optimum bone health has "
+    },
+    {
+      "qid": "628",
+      "query": "Infection of human T-cell lymphotropic virus type 1 is most frequent in individuals of African origin.",
+      "ndcg_bm25": 0.356,
+      "ndcg_hybrid": 1.0,
+      "n_relevant": 1,
+      "top1_bm25": "The history of SIVS and AIDS: epidemiology, phylogeny and biology of isolates from naturally SIV infected non-human primates (NHP) in Africa. Simian immunodefic",
+      "top1_hybrid": "HTLV-I/II associated disease in England and Wales, 1993-7: retrospective review of serology requests. Apart from HIV two exogenous retroviruses (human T cell le"
+    }
+  ],
+  "biggest_losses": [
+    {
+      "qid": "660",
+      "query": "Ivermectin is used to treat onchocerciasis.",
+      "ndcg_bm25": 1.0,
+      "ndcg_hybrid": 0.5,
+      "n_relevant": 1,
+      "top1_bm25": "\u201cRapid-Impact Interventions\u201d: How a Policy of Integrated Control for Africa's Neglected Tropical Diseases Could Benefit the Poor Over the past two decades there",
+      "top1_hybrid": "Olmesartan-based therapies: an effective way to improve blood pressure control and cardiovascular protection. The main purpose in hypertension treatment is the "
+    },
+    {
+      "qid": "237",
+      "query": "Cells lacking clpC have a defect in sporulation efficiency in Bacillus subtilis.",
+      "ndcg_bm25": 1.0,
+      "ndcg_hybrid": 0.5,
+      "n_relevant": 1,
+      "top1_bm25": "High-Throughput Genetic Screens Identify a Large and Diverse Collection of New Sporulation Genes in Bacillus subtilis The differentiation of the bacterium Bacil",
+      "top1_hybrid": "Fine-tuning in regulation of Clp protein content in Bacillus subtilis. Clp-controlled proteolysis in Bacillus subtilis seems to play a substantial role, particu"
+    },
+    {
+      "qid": "1362",
+      "query": "Venules have a larger lumen diameter than arterioles.",
+      "ndcg_bm25": 0.5,
+      "ndcg_hybrid": 0.0,
+      "n_relevant": 1,
+      "top1_bm25": "Role of soluble guanylate cyclase in dilator responses of the cerebral microcirculation. Responses of cerebral blood vessels to nitric oxide (NO) are mediated b",
+      "top1_hybrid": "Aortic and large artery compliance in end-stage renal failure. Pulse wave velocity (PWV) was measured in the aorta, right leg and arm of 90 control subjects (CS"
+    },
+    {
+      "qid": "674",
+      "query": "LDL cholesterol has no involvement in the development of cardiovascular disease.",
+      "ndcg_bm25": 1.0,
+      "ndcg_hybrid": 0.431,
+      "n_relevant": 1,
+      "top1_bm25": "LDL-cholesterol concentrations: a genome-wide association study BACKGROUND LDL cholesterol has a causal role in the development of cardiovascular disease. Impro",
+      "top1_hybrid": "How to control residual cardiovascular risk despite statin treatment: focusing on HDL-cholesterol. Lowering low-density lipoprotein-cholesterol (LDL-C) is the p"
+    },
+    {
+      "qid": "1363",
+      "query": "Venules have a thinner or absent smooth layer compared to arterioles.",
+      "ndcg_bm25": 1.0,
+      "ndcg_hybrid": 0.315,
+      "n_relevant": 1,
+      "top1_bm25": "Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart tissue. BACKGROUND We have ",
+      "top1_hybrid": "Pulmonary vascular lesions in end-stage idiopathic pulmonary fibrosis: Histopathologic study on lung explant specimens and correlations with pulmonary hemodynam"
+    }
+  ]
+}

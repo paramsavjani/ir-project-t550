@@ -1,0 +1,11 @@
+{
+  "dataset": "bright_economics",
+  "method": "dense_bge",
+  "model": "BAAI/bge-small-en-v1.5",
+  "metrics": {
+    "NDCG@10": 0.14338846532533603,
+    "MAP@100": 0.11342313515678362,
+    "Recall@100": 0.4468559866929155,
+    "MRR": 0.18376335783313935
+  }
+}

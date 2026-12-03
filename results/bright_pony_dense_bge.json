@@ -1,0 +1,11 @@
+{
+  "dataset": "bright_pony",
+  "method": "dense_bge",
+  "model": "BAAI/bge-small-en-v1.5",
+  "metrics": {
+    "NDCG@10": 0.053789779094394675,
+    "MAP@100": 0.027596164232819888,
+    "Recall@100": 0.22472169038070883,
+    "MRR": 0.1509735577819113
+  }
+}

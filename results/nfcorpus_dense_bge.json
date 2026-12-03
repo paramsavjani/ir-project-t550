@@ -1,0 +1,11 @@
+{
+  "dataset": "nfcorpus",
+  "method": "dense_bge",
+  "model": "BAAI/bge-small-en-v1.5",
+  "metrics": {
+    "NDCG@10": 0.3430117209340977,
+    "MAP@100": 0.15553372907510252,
+    "Recall@100": 0.31112609100000277,
+    "MRR": 0.5331964967149952
+  }
+}

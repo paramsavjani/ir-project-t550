@@ -1,0 +1,120 @@
+{
+  "dataset": "scidocs",
+  "complementarity_top10": {
+    "relevant_found_by_bm25_only": 0.175,
+    "relevant_found_by_dense_only": 0.463,
+    "relevant_found_by_both": 0.605,
+    "relevant_found_by_neither": 3.685,
+    "mean_top10_list_overlap": 0.31260000000000004
+  },
+  "pool_recall_100": {
+    "bm25": 0.3489333333333333,
+    "dense": 0.45905,
+    "hybrid": 0.44565,
+    "union_ceiling": 0.5020666666666668
+  },
+  "cost": {
+    "n_docs": 25657,
+    "bm25_index_seconds": 3.31,
+    "bm25_query_ms": 0.19,
+    "dense_corpus_encode_docs_per_sec": 7.6,
+    "dense_corpus_encode_estimated_min": 56.0,
+    "dense_query_encode_ms": 8.7,
+    "embedding_index_mb": 43.5,
+    "bm25_index_mb_estimate": 12.4
+  },
+  "biggest_gains": [
+    {
+      "qid": "51236676c3bba877d82c31b393db1af4846527ac",
+      "query": "Improving Sampling from Generative Autoencoders with Markov Chains",
+      "ndcg_bm25": 0.098,
+      "ndcg_hybrid": 0.753,
+      "n_relevant": 5,
+      "top1_bm25": "Controllable Procedural Content Generation via Constrained Multi-Dimensional Markov Chain Sampling Statistical models, such as Markov chains, have recently star",
+      "top1_hybrid": "Discriminative Regularization for Generative Models We explore the question of whether the representations learned by classifiers can be used to enhance the qua"
+    },
+    {
+      "qid": "21b1180af3087c1333708a9873f6d473eabe6751",
+      "query": "In situ X-ray imaging of defect and molten pool dynamics in laser additive manufacturing",
+      "ndcg_bm25": 0.0,
+      "ndcg_hybrid": 0.573,
+      "n_relevant": 5,
+      "top1_bm25": "Additive Manufacturing Defect Detection using Neural Networks Currently defect detection in additive manufacturing is predominately done by traditional image pr",
+      "top1_hybrid": "Measurement Science Needs for Real-time Control of Additive Manufacturing Powder Bed Fusion Processes Additive Manufacturing is increasingly used in the develop"
+    },
+    {
+      "qid": "4b5d2c4bdef08a20ee6bea555de64425f003e46b",
+      "query": "Riesz Fractional Based Model for Enhancing License Plate Detection and Recognition",
+      "ndcg_bm25": 0.131,
+      "ndcg_hybrid": 0.699,
+      "n_relevant": 5,
+      "top1_bm25": "An automated system to detect and recognize vehicle license plates of Bangladesh Bangladesh is a country in South Asia that uses Retro Reflective license plates",
+      "top1_hybrid": "Vehicle License Plate Recognition Based on Extremal Regions and Restricted Boltzmann Machines This paper presents a vehicle license plate recognition method bas"
+    },
+    {
+      "qid": "a6500d8800010e79d83800c9e433435efbc4398e",
+      "query": "Dynamic Multi-Level Multi-Task Learning for Sentence Simplification",
+      "ndcg_bm25": 0.0,
+      "ndcg_hybrid": 0.567,
+      "n_relevant": 5,
+      "top1_bm25": "Multi-Task Learning with Multi-View Attention for Answer Selection and Knowledge Base Question Answering Answer selection and knowledge base question answering ",
+      "top1_hybrid": "Sentence Simplification by Monolingual Machine Translation In this paper we describe a method for simplifying sentences using Phrase Based Machine Translation, "
+    },
+    {
+      "qid": "6ae4d0b388aa9262e80c3eedc1cb3e5f06842368",
+      "query": "Visualization of complex attacks and state of attacked network",
+      "ndcg_bm25": 0.0,
+      "ndcg_hybrid": 0.553,
+      "n_relevant": 5,
+      "top1_bm25": "Towards Query Efficient Black-box Attacks: An Input-free Perspective Recent studies have highlighted that deep neural networks (DNNs) are vulnerable to adversar",
+      "top1_hybrid": "Visual firewall: real-time network security monitor Networked systems still suffer from poor firewall configuration and monitoring. VisualFirewall seeks to aid "
+    }
+  ],
+  "biggest_losses": [
+    {
+      "qid": "ee9596725d1db17f2b1e2207dd3ea260343bfe4f",
+      "query": "Underwater Acoustic Target Tracking: A Review",
+      "ndcg_bm25": 0.607,
+      "ndcg_hybrid": 0.316,
+      "n_relevant": 5,
+      "top1_bm25": "The state of the art in underwater acoustic telemetry Progress in underwater acoustic telemetry since 1982 is reviewed within a framework of six current researc",
+      "top1_hybrid": "Underwater Vehicle Obstacle Avoidance and Path Planning Using a MultiBeam Forward Looking Sonar This paper describes a new framework for segmentation of sonar i"
+    },
+    {
+      "qid": "74bd4761b373447079c6e5cd31832c00fab2fa77",
+      "query": "Ten Simple Rules for Developing Usable Software in Computational Biology",
+      "ndcg_bm25": 0.339,
+      "ndcg_hybrid": 0.0,
+      "n_relevant": 5,
+      "top1_bm25": "The Usability of Open Source Software Twidale Open source communities have successfully developed a great deal of software although most computer users only use",
+      "top1_hybrid": "CellDesigner: a process diagram editor for gene-regulatory and biochemical networks Systems biology is characterized by synergistic integration of theory, compu"
+    },
+    {
+      "qid": "14ee77995be77780bdba07fa7f1613fb5ad09409",
+      "query": "Statistical Syntax-Directed Translation with Extended Domain of Locality",
+      "ndcg_bm25": 0.339,
+      "ndcg_hybrid": 0.0,
+      "n_relevant": 5,
+      "top1_bm25": "The Alignment Template Approach to Statistical Machine Translation A phrase-based statistical machine translation approach the alignment template approach is de",
+      "top1_hybrid": "Syntax-aware Neural Machine Translation Using CCG Neural machine translation (NMT) models are able to partially learn syntactic information from sequential lexi"
+    },
+    {
+      "qid": "a55fe9d6b59b553b460aa8d7974fc5cd4dee2187",
+      "query": "Learning to Accept New Classes without Training",
+      "ndcg_bm25": 0.485,
+      "ndcg_hybrid": 0.131,
+      "n_relevant": 5,
+      "top1_bm25": "Learning to detect unseen object classes by between-class attribute transfer We study the problem of object classification when training and test classes are di",
+      "top1_hybrid": "Predicting Student Retention in Massive Open Online Courses using Hidden Markov Models Massive Open Online Courses (MOOCs) have a high attrition rate: most stud"
+    },
+    {
+      "qid": "fd5f1f443d40e6e91dc99798ec88922220e4b364",
+      "query": "Real-Time Inter-Frame Histogram Builder for SPAD Image Sensors",
+      "ndcg_bm25": 0.723,
+      "ndcg_hybrid": 0.17,
+      "n_relevant": 5,
+      "top1_bm25": "Photon counting and direct ToF camera prototype based on CMOS SPADs This paper presents a camera prototype for 2D/3D image capture in low illumination condition",
+      "top1_hybrid": "Multiple templates auto exposure control based on luminance histogram for onboard camera In order to adjust the exposure of high resolution and frequency images"
+    }
+  ]
+}

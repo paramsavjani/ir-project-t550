@@ -1,0 +1,142 @@
+  0%|          | 0/5183 [00:00<?, ?it/s]100%|██████████| 5183/5183 [00:00<00:00, 75383.18it/s]
+  0%|          | 0/5183 [00:00<?, ?it/s]100%|██████████| 5183/5183 [00:00<00:00, 74249.79it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4609.41it/s]
+  0%|          | 0/5183 [00:00<?, ?it/s]100%|██████████| 5183/5183 [00:00<00:00, 146744.86it/s]
+  [scifact] CC (minmax)      n=   2  test NDCG@10 = 0.7180 +/- 0.0077
+  [scifact] CC (minmax)      n=   5  test NDCG@10 = 0.7168 +/- 0.0144
+  [scifact] CC (minmax)      n=  10  test NDCG@10 = 0.7192 +/- 0.0146
+  [scifact] CC (minmax)      n=  20  test NDCG@10 = 0.7259 +/- 0.0072
+  [scifact] CC (minmax)      n=  50  test NDCG@10 = 0.7290 +/- 0.0048
+  [scifact] CC (minmax)      n= 100  test NDCG@10 = 0.7297 +/- 0.0031
+  [scifact] CC (minmax)      n= 200  test NDCG@10 = 0.7310 +/- 0.0016
+  [scifact] CC (minmax)      n= 400  test NDCG@10 = 0.7313 +/- 0.0004
+  [scifact] CC (minmax)      full (809 q) = 0.7314 | ceiling 0.7329
+
+  [scifact] CC (zscore)      n=   2  test NDCG@10 = 0.7187 +/- 0.0089
+  [scifact] CC (zscore)      n=   5  test NDCG@10 = 0.7183 +/- 0.0160
+  [scifact] CC (zscore)      n=  10  test NDCG@10 = 0.7217 +/- 0.0159
+  [scifact] CC (zscore)      n=  20  test NDCG@10 = 0.7290 +/- 0.0090
+  [scifact] CC (zscore)      n=  50  test NDCG@10 = 0.7326 +/- 0.0029
+  [scifact] CC (zscore)      n= 100  test NDCG@10 = 0.7295 +/- 0.0062
+  [scifact] CC (zscore)      n= 200  test NDCG@10 = 0.7342 +/- 0.0016
+  [scifact] CC (zscore)      n= 400  test NDCG@10 = 0.7353 +/- 0.0013
+  [scifact] CC (zscore)      full (809 q) = 0.7363 | ceiling 0.7363
+
+  [scifact] CC (tmm)         n=   2  test NDCG@10 = 0.7186 +/- 0.0084
+  [scifact] CC (tmm)         n=   5  test NDCG@10 = 0.7183 +/- 0.0143
+  [scifact] CC (tmm)         n=  10  test NDCG@10 = 0.7231 +/- 0.0139
+  [scifact] CC (tmm)         n=  20  test NDCG@10 = 0.7292 +/- 0.0100
+  [scifact] CC (tmm)         n=  50  test NDCG@10 = 0.7324 +/- 0.0039
+  [scifact] CC (tmm)         n= 100  test NDCG@10 = 0.7318 +/- 0.0058
+  [scifact] CC (tmm)         n= 200  test NDCG@10 = 0.7335 +/- 0.0037
+  [scifact] CC (tmm)         n= 400  test NDCG@10 = 0.7348 +/- 0.0031
+  [scifact] CC (tmm)         full (809 q) = 0.7361 | ceiling 0.7361
+
+  [scifact] CC+RR (score-rank) n=   2  test NDCG@10 = 0.7175 +/- 0.0068
+  [scifact] CC+RR (score-rank) n=   5  test NDCG@10 = 0.7169 +/- 0.0115
+  [scifact] CC+RR (score-rank) n=  10  test NDCG@10 = 0.7216 +/- 0.0104
+  [scifact] CC+RR (score-rank) n=  20  test NDCG@10 = 0.7242 +/- 0.0072
+  [scifact] CC+RR (score-rank) n=  50  test NDCG@10 = 0.7274 +/- 0.0032
+  [scifact] CC+RR (score-rank) n= 100  test NDCG@10 = 0.7291 +/- 0.0031
+  [scifact] CC+RR (score-rank) n= 200  test NDCG@10 = 0.7301 +/- 0.0020
+  [scifact] CC+RR (score-rank) n= 400  test NDCG@10 = 0.7312 +/- 0.0006
+  [scifact] CC+RR (score-rank) full (809 q) = 0.7314 | ceiling 0.7328
+
+  [scifact] RRF (tuned k)    n=   2  test NDCG@10 = 0.7272 +/- 0.0017
+  [scifact] RRF (tuned k)    n=   5  test NDCG@10 = 0.7272 +/- 0.0017
+  [scifact] RRF (tuned k)    n=  10  test NDCG@10 = 0.7270 +/- 0.0024
+  [scifact] RRF (tuned k)    n=  20  test NDCG@10 = 0.7284 +/- 0.0027
+  [scifact] RRF (tuned k)    n=  50  test NDCG@10 = 0.7295 +/- 0.0030
+  [scifact] RRF (tuned k)    n= 100  test NDCG@10 = 0.7306 +/- 0.0022
+  [scifact] RRF (tuned k)    n= 200  test NDCG@10 = 0.7310 +/- 0.0018
+  [scifact] RRF (tuned k)    n= 400  test NDCG@10 = 0.7317 +/- 0.0010
+  [scifact] RRF (tuned k)    full (809 q) = 0.7323 | ceiling 0.7323
+
+  [scifact] RRF (tuned w,k)  n=   2  test NDCG@10 = 0.7182 +/- 0.0064
+  [scifact] RRF (tuned w,k)  n=   5  test NDCG@10 = 0.7155 +/- 0.0121
+  [scifact] RRF (tuned w,k)  n=  10  test NDCG@10 = 0.7183 +/- 0.0123
+  [scifact] RRF (tuned w,k)  n=  20  test NDCG@10 = 0.7219 +/- 0.0089
+  [scifact] RRF (tuned w,k)  n=  50  test NDCG@10 = 0.7268 +/- 0.0031
+  [scifact] RRF (tuned w,k)  n= 100  test NDCG@10 = 0.7284 +/- 0.0028
+  [scifact] RRF (tuned w,k)  n= 200  test NDCG@10 = 0.7276 +/- 0.0024
+  [scifact] RRF (tuned w,k)  n= 400  test NDCG@10 = 0.7285 +/- 0.0016
+  [scifact] RRF (tuned w,k)  full (809 q) = 0.7283 | ceiling 0.7323
+
+  [scifact] RBC (tuned phi)  n=   2  test NDCG@10 = 0.7241 +/- 0.0015
+  [scifact] RBC (tuned phi)  n=   5  test NDCG@10 = 0.7246 +/- 0.0016
+  [scifact] RBC (tuned phi)  n=  10  test NDCG@10 = 0.7250 +/- 0.0016
+  [scifact] RBC (tuned phi)  n=  20  test NDCG@10 = 0.7255 +/- 0.0020
+  [scifact] RBC (tuned phi)  n=  50  test NDCG@10 = 0.7257 +/- 0.0015
+  [scifact] RBC (tuned phi)  n= 100  test NDCG@10 = 0.7262 +/- 0.0013
+  [scifact] RBC (tuned phi)  n= 200  test NDCG@10 = 0.7264 +/- 0.0012
+  [scifact] RBC (tuned phi)  n= 400  test NDCG@10 = 0.7258 +/- 0.0006
+  [scifact] RBC (tuned phi)  full (809 q) = 0.7257 | ceiling 0.7285
+
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 117239.01it/s]
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 94417.84it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5713.80it/s]
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 87268.23it/s]
+  [nfcorpus] CC (minmax)      n=   2  test NDCG@10 = 0.3471 +/- 0.0124
+  [nfcorpus] CC (minmax)      n=   5  test NDCG@10 = 0.3538 +/- 0.0122
+  [nfcorpus] CC (minmax)      n=  10  test NDCG@10 = 0.3557 +/- 0.0063
+  [nfcorpus] CC (minmax)      n=  20  test NDCG@10 = 0.3588 +/- 0.0036
+  [nfcorpus] CC (minmax)      n=  50  test NDCG@10 = 0.3610 +/- 0.0022
+  [nfcorpus] CC (minmax)      n= 100  test NDCG@10 = 0.3612 +/- 0.0029
+  [nfcorpus] CC (minmax)      n= 200  test NDCG@10 = 0.3616 +/- 0.0027
+  [nfcorpus] CC (minmax)      full (324 q) = 0.3620 | ceiling 0.3655
+
+  [nfcorpus] CC (zscore)      n=   2  test NDCG@10 = 0.3478 +/- 0.0093
+  [nfcorpus] CC (zscore)      n=   5  test NDCG@10 = 0.3511 +/- 0.0089
+  [nfcorpus] CC (zscore)      n=  10  test NDCG@10 = 0.3519 +/- 0.0054
+  [nfcorpus] CC (zscore)      n=  20  test NDCG@10 = 0.3542 +/- 0.0037
+  [nfcorpus] CC (zscore)      n=  50  test NDCG@10 = 0.3564 +/- 0.0021
+  [nfcorpus] CC (zscore)      n= 100  test NDCG@10 = 0.3570 +/- 0.0022
+  [nfcorpus] CC (zscore)      n= 200  test NDCG@10 = 0.3570 +/- 0.0023
+  [nfcorpus] CC (zscore)      full (324 q) = 0.3581 | ceiling 0.3606
+
+  [nfcorpus] CC (tmm)         n=   2  test NDCG@10 = 0.3509 +/- 0.0092
+  [nfcorpus] CC (tmm)         n=   5  test NDCG@10 = 0.3553 +/- 0.0069
+  [nfcorpus] CC (tmm)         n=  10  test NDCG@10 = 0.3536 +/- 0.0084
+  [nfcorpus] CC (tmm)         n=  20  test NDCG@10 = 0.3590 +/- 0.0036
+  [nfcorpus] CC (tmm)         n=  50  test NDCG@10 = 0.3599 +/- 0.0022
+  [nfcorpus] CC (tmm)         n= 100  test NDCG@10 = 0.3609 +/- 0.0011
+  [nfcorpus] CC (tmm)         n= 200  test NDCG@10 = 0.3614 +/- 0.0006
+  [nfcorpus] CC (tmm)         full (324 q) = 0.3617 | ceiling 0.3617
+
+  [nfcorpus] CC+RR (score-rank) n=   2  test NDCG@10 = 0.3499 +/- 0.0097
+  [nfcorpus] CC+RR (score-rank) n=   5  test NDCG@10 = 0.3566 +/- 0.0097
+  [nfcorpus] CC+RR (score-rank) n=  10  test NDCG@10 = 0.3581 +/- 0.0055
+  [nfcorpus] CC+RR (score-rank) n=  20  test NDCG@10 = 0.3604 +/- 0.0029
+  [nfcorpus] CC+RR (score-rank) n=  50  test NDCG@10 = 0.3595 +/- 0.0021
+  [nfcorpus] CC+RR (score-rank) n= 100  test NDCG@10 = 0.3612 +/- 0.0027
+  [nfcorpus] CC+RR (score-rank) n= 200  test NDCG@10 = 0.3608 +/- 0.0034
+  [nfcorpus] CC+RR (score-rank) full (324 q) = 0.3640 | ceiling 0.3640
+
+  [nfcorpus] RRF (tuned k)    n=   2  test NDCG@10 = 0.3608 +/- 0.0024
+  [nfcorpus] RRF (tuned k)    n=   5  test NDCG@10 = 0.3623 +/- 0.0027
+  [nfcorpus] RRF (tuned k)    n=  10  test NDCG@10 = 0.3623 +/- 0.0020
+  [nfcorpus] RRF (tuned k)    n=  20  test NDCG@10 = 0.3618 +/- 0.0024
+  [nfcorpus] RRF (tuned k)    n=  50  test NDCG@10 = 0.3613 +/- 0.0023
+  [nfcorpus] RRF (tuned k)    n= 100  test NDCG@10 = 0.3626 +/- 0.0021
+  [nfcorpus] RRF (tuned k)    n= 200  test NDCG@10 = 0.3621 +/- 0.0015
+  [nfcorpus] RRF (tuned k)    full (324 q) = 0.3604 | ceiling 0.3660
+
+  [nfcorpus] RRF (tuned w,k)  n=   2  test NDCG@10 = 0.3514 +/- 0.0073
+  [nfcorpus] RRF (tuned w,k)  n=   5  test NDCG@10 = 0.3535 +/- 0.0082
+  [nfcorpus] RRF (tuned w,k)  n=  10  test NDCG@10 = 0.3566 +/- 0.0050
+  [nfcorpus] RRF (tuned w,k)  n=  20  test NDCG@10 = 0.3561 +/- 0.0057
+  [nfcorpus] RRF (tuned w,k)  n=  50  test NDCG@10 = 0.3586 +/- 0.0039
+  [nfcorpus] RRF (tuned w,k)  n= 100  test NDCG@10 = 0.3588 +/- 0.0043
+  [nfcorpus] RRF (tuned w,k)  n= 200  test NDCG@10 = 0.3585 +/- 0.0035
+  [nfcorpus] RRF (tuned w,k)  full (324 q) = 0.3569 | ceiling 0.3660
+
+  [nfcorpus] RBC (tuned phi)  n=   2  test NDCG@10 = 0.3575 +/- 0.0040
+  [nfcorpus] RBC (tuned phi)  n=   5  test NDCG@10 = 0.3600 +/- 0.0035
+  [nfcorpus] RBC (tuned phi)  n=  10  test NDCG@10 = 0.3604 +/- 0.0031
+  [nfcorpus] RBC (tuned phi)  n=  20  test NDCG@10 = 0.3601 +/- 0.0027
+  [nfcorpus] RBC (tuned phi)  n=  50  test NDCG@10 = 0.3605 +/- 0.0020
+  [nfcorpus] RBC (tuned phi)  n= 100  test NDCG@10 = 0.3613 +/- 0.0017
+  [nfcorpus] RBC (tuned phi)  n= 200  test NDCG@10 = 0.3613 +/- 0.0017
+  [nfcorpus] RBC (tuned phi)  full (324 q) = 0.3603 | ceiling 0.3639
+

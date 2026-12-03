@@ -1,0 +1,103 @@
+[tuning on scifact / train]
+  0%|          | 0/5183 [00:00<?, ?it/s]100%|██████████| 5183/5183 [00:00<00:00, 143246.43it/s]
+  0%|          | 0/5183 [00:00<?, ?it/s]100%|██████████| 5183/5183 [00:00<00:00, 82510.01it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7245.87it/s]
+    CC (minmax)            best param = 0.4     (0.7724)
+    CC (zscore)            best param = 0.35    (0.7712)
+    CC (sum)               best param = 0.05    (0.7716)
+    CC (max)               best param = 0.1     (0.7704)
+    CC (tmm)               best param = 0.1     (0.7704)
+    CC (rank)              best param = 0.1     (0.7594)
+    CC (log)               best param = 0.4     (0.7707)
+    CC (sigmoid)           best param = 0.3     (0.7634)
+    CC (raw, no norm)      best param = 0.0     (0.7469)
+    CC (power gamma)       best param = (0.4, 1.0) (0.7724)
+    CC+RR (score-rank)     best param = (0.4, 1.0) (0.7724)
+    RRF (tuned k)          best param = 2       (0.7637)
+    RRF (tuned w,k)        best param = (0.4, 10) (0.7663)
+    RBC (tuned phi)        best param = 0.9     (0.7617)
+    RBC (tuned w,phi)      best param = (0.4, 0.9) (0.7644)
+    ISR (tuned w)          best param = 0.2     (0.7543)
+    Borda (tuned w)        best param = 0.1     (0.7594)
+    CombMNZ (tuned w)      best param = 0.3     (0.7693)
+  0%|          | 0/23839 [00:00<?, ?it/s] 44%|████▎     | 10371/23839 [00:00<00:00, 103654.25it/s] 87%|████████▋ | 20737/23839 [00:00<00:00, 72389.26it/s] 100%|██████████| 23839/23839 [00:00<00:00, 70130.61it/s]
+
+=== bright_theoremqa_theorems (out-of-domain) ===
+  CC (zscore)                0.0504  param=  0.35 best-on-test=   0.3 (-0.0040) grid-within-1%=  5%
+  CC (rank)                  0.0502  param=   0.1 best-on-test=   0.1 (-0.0000) grid-within-1%=  5%
+  Borda (tuned w)            0.0502  param=   0.1 best-on-test=   0.1 (-0.0000) grid-within-1%= 11%
+  CC (sigmoid)               0.0498  param=   0.3 best-on-test=  0.25 (-0.0023) grid-within-1%=  5%
+  CC (log)                   0.0490  param=   0.4 best-on-test=   0.3 (-0.0075) grid-within-1%=  5%
+  Learned (GBDT)             0.0489
+  CC (minmax)                0.0489  param=   0.4 best-on-test=  0.35 (-0.0059) grid-within-1%=  5%
+  CC (power gamma)           0.0489  param=(0.4, 1.0) best-on-test=(0.2, 0.5) (-0.0063) grid-within-1%=  4%
+  CC+RR (score-rank)         0.0489  param=(0.4, 1.0) best-on-test=(0.2, 0.5) (-0.0056) grid-within-1%=  2%
+  Learned (logistic)         0.0486
+  Dense only                 0.0480
+  CC (raw, no norm)          0.0480  param=   0.0 best-on-test=   0.0 (-0.0000) grid-within-1%=  5%
+  CC (max)                   0.0468  param=   0.1 best-on-test=  0.05 (-0.0043) grid-within-1%=  5%
+  CC (tmm)                   0.0468  param=   0.1 best-on-test=  0.05 (-0.0043) grid-within-1%=  5%
+  CombMNZ (tuned w)          0.0451  param=   0.3 best-on-test=   0.1 (-0.0036) grid-within-1%= 11%
+  CC (sum)                   0.0449  param=  0.05 best-on-test=   0.0 (-0.0032) grid-within-1%=  5%
+  ISR (tuned w)              0.0415  param=   0.2 best-on-test=   0.1 (-0.0054) grid-within-1%= 11%
+  RRF (tuned w,k)            0.0415  param=(0.4, 10) best-on-test=(0.2, 60) (-0.0071) grid-within-1%=  3%
+  Borda                      0.0403
+  RRF (k=60)                 0.0398
+  CombANZ (minmax)           0.0397
+  RBC (tuned w,phi)          0.0397  param=(0.4, 0.9) best-on-test=(0.1, 0.98) (-0.0088) grid-within-1%=  6%
+  CombSUM (zscore)           0.0393
+  RBC (phi=0.98)             0.0380
+  CombSUM (sigmoid)          0.0380
+  CombSUM (minmax)           0.0377
+  CombMED (minmax)           0.0377
+  CombMNZ (minmax)           0.0366
+  ISR                        0.0365
+  CombMAX (minmax)           0.0351
+  CombSUM (tmm)              0.0341
+  CombMIN (minmax)           0.0335
+  RRF (tuned k)              0.0333  param=     2 best-on-test=    60 (-0.0065) grid-within-1%=  9%
+  CombSUM (log)              0.0332
+  RBC (tuned phi)            0.0330  param=   0.9 best-on-test=  0.99 (-0.0064) grid-within-1%= 25%
+  BM25 only                  0.0167
+  CombSUM (raw, no norm)     0.0167
+  0%|          | 0/50220 [00:00<?, ?it/s] 20%|██        | 10160/50220 [00:00<00:00, 101586.53it/s] 49%|████▉     | 24773/50220 [00:00<00:00, 127774.13it/s] 75%|███████▍  | 37551/50220 [00:00<00:00, 115214.33it/s] 98%|█████████▊| 49204/50220 [00:00<00:00, 109341.82it/s]100%|██████████| 50220/50220 [00:00<00:00, 112270.54it/s]
+
+=== bright_economics (out-of-domain) ===
+  CombMNZ (minmax)           0.1769
+  CombSUM (minmax)           0.1762
+  CombMED (minmax)           0.1762
+  CombMNZ (tuned w)          0.1761  param=   0.3 best-on-test=   0.4 (-0.0019) grid-within-1%= 22%
+  Learned (logistic)         0.1761
+  CombSUM (zscore)           0.1759
+  Borda                      0.1748
+  CC (log)                   0.1746  param=   0.4 best-on-test=   0.4 (-0.0000) grid-within-1%= 10%
+  RBC (phi=0.98)             0.1745
+  RRF (k=60)                 0.1743
+  CC (zscore)                0.1740  param=  0.35 best-on-test=   0.4 (-0.0044) grid-within-1%= 10%
+  CC (minmax)                0.1739  param=   0.4 best-on-test=   0.5 (-0.0022) grid-within-1%=  5%
+  CC (power gamma)           0.1739  param=(0.4, 1.0) best-on-test=(0.4, 0.5) (-0.0095) grid-within-1%=  2%
+  CC+RR (score-rank)         0.1739  param=(0.4, 1.0) best-on-test=(0.5, 0.75) (-0.0041) grid-within-1%= 13%
+  CC (sum)                   0.1732  param=  0.05 best-on-test=  0.15 (-0.0094) grid-within-1%=  5%
+  CC (sigmoid)               0.1726  param=   0.3 best-on-test=  0.35 (-0.0032) grid-within-1%= 14%
+  Learned (GBDT)             0.1715
+  CombSUM (log)              0.1714
+  RRF (tuned k)              0.1707  param=     2 best-on-test=    20 (-0.0051) grid-within-1%= 36%
+  CombSUM (sigmoid)          0.1700
+  RRF (tuned w,k)            0.1700  param=(0.4, 10) best-on-test=(0.4, 40) (-0.0114) grid-within-1%=  1%
+  CC (max)                   0.1698  param=   0.1 best-on-test=   0.2 (-0.0100) grid-within-1%=  5%
+  CC (tmm)                   0.1698  param=   0.1 best-on-test=   0.2 (-0.0100) grid-within-1%=  5%
+  CombSUM (tmm)              0.1677
+  ISR                        0.1676
+  CombMIN (minmax)           0.1670
+  RBC (tuned phi)            0.1666  param=   0.9 best-on-test=  0.98 (-0.0079) grid-within-1%= 38%
+  CC (rank)                  0.1651  param=   0.1 best-on-test=  0.65 (-0.0114) grid-within-1%= 33%
+  Borda (tuned w)            0.1651  param=   0.1 best-on-test=   0.7 (-0.0108) grid-within-1%= 56%
+  RBC (tuned w,phi)          0.1632  param=(0.4, 0.9) best-on-test=(0.4, 0.98) (-0.0139) grid-within-1%=  4%
+  CombSUM (raw, no norm)     0.1563
+  BM25 only                  0.1552
+  ISR (tuned w)              0.1524  param=   0.2 best-on-test=   0.5 (-0.0152) grid-within-1%= 11%
+  CombMAX (minmax)           0.1505
+  Dense only                 0.1434
+  CC (raw, no norm)          0.1434  param=   0.0 best-on-test=   0.1 (-0.0230) grid-within-1%= 10%
+  CombANZ (minmax)           0.1414
